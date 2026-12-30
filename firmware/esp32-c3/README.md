@@ -2,29 +2,28 @@
 
 Target board: ESP32-C3 Super Mini (USB Type-C).
 
-## Planned firmware modules
-1. Wi-Fi connection and reconnect handling
-2. Secure communication with the SWEETY backend
-3. OLED eye animation engine (16 expressions, U8g2)
-4. TTP223 touch event handling
-5. I2S microphone capture (INMP441)
-6. I2S speaker playback (MAX98357A)
-7. SD-card MP3 playback
-8. OTA update service
-9. Clock, Wi-Fi bars and battery indicator
+## Current display test files
+- `SWEETY.ino` — starts SSD1306 and cycles through 16 eye modes using TTP223.
+- `Eyes.h` — 16 expression drawing functions with subtle gaze/blink timing.
 
-## Display configuration
-- Driver/library: U8g2
-- Display: SSD1306 128x64 (confirm exact panel)
-- SDA: GPIO 20
-- SCL: GPIO 21
-- Face display: eyes only; do not print chat text.
+## Current test pin map
+| Signal | ESP32-C3 GPIO |
+|---|---:|
+| OLED SDA | GPIO 0 |
+| OLED SCL | GPIO 3 |
+| TTP223 OUT | GPIO 20 |
+
+Confirm the exact ESP32-C3 Super Mini board pinout before wiring. Do not assume GPIO assignments are safe on every clone/variant.
 
 ## Build prerequisites
-Use Arduino IDE 2.x or a compatible ESP32 Arduino core. Select the exact ESP32-C3 board profile and verify the installed core/library versions before compiling.
+- Arduino IDE 2.x
+- ESP32 Arduino core with ESP32-C3 support
+- U8g2 library
 
-## Configuration and secrets
-Keep Wi-Fi credentials and backend endpoint configuration in an ignored local secrets header. Do not put Gemini API keys in firmware.
+Select the exact ESP32-C3 board profile. Open `SWEETY.ino` from this folder; keep `Eyes.h` in the same folder.
+
+## Test behavior
+A touch press advances one mode, cycling from 1 to 16 and back to 1. The display refreshes at about 25 FPS. This test shows placeholder values for Wi-Fi (0 bars) and battery (100%); live readings are not connected yet.
 
 ## Status
-Scaffold only. Firmware source and validated peripheral pin assignments are not yet committed.
+Display-only starter code. Not yet compiled or hardware-tested. Audio, Wi-Fi, battery measurement, SD playback and OTA are not included in this test sketch.
