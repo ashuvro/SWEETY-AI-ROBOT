@@ -26,6 +26,8 @@ SweetyEyes eyes(u8g2);
 
 uint32_t lastFrame = 0;
 uint32_t lastMpuRead = 0;
+uint32_t lastModeChange = 0;
+uint8_t testMode = 1;
 bool mpuReady = false;
 int16_t ax = 0, ay = 0, az = 0;
 
@@ -74,6 +76,15 @@ void setup() {
 
 void loop() {
   const uint32_t now = millis();
+
+  // Automatically preview all 16 face expressions, one every 2.5 seconds.
+  if (now - lastModeChange >= 2500) {
+    lastModeChange = now;
+    testMode = (testMode % 16) + 1;
+    eyes.setMode(testMode);
+    Serial.print("Eye expression mode: ");
+    Serial.println(testMode);
+  }
 
   // Read motion at 20 Hz.
   if (now - lastMpuRead >= 50) {
