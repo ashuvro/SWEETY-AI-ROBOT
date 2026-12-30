@@ -11,20 +11,23 @@
 | TTP223 | Touch input | Selected |
 | Micro SD module | MP3/audio storage | Available |
 
-## Confirmed wiring
-| OLED | ESP32-C3 |
+## Current OLED / touch test wiring
+| Module pin | ESP32-C3 |
 |---|---|
-| SDA | GPIO 20 |
-| SCL | GPIO 21 |
-| VCC | Confirm module voltage requirement |
-| GND | GND |
+| OLED SDA | GPIO 0 |
+| OLED SCL | GPIO 3 |
+| OLED VCC | Confirm module voltage requirement |
+| OLED GND | GND |
+| TTP223 OUT | GPIO 20 |
+| TTP223 VCC | 3.3V (verify module marking) |
+| TTP223 GND | GND |
 
 ## To be confirmed before wiring
-- Exact INMP441: BCLK, WS/LRCLK and SD GPIOs
-- Exact MAX98357A: BCLK, LRC and DIN GPIOs
-- TTP223 OUT GPIO
-- SD module SPI: CS, SCK, MOSI and MISO GPIOs
-- Power supply, charging circuit and battery-voltage measurement
+- Exact INMP441 BCLK, WS/LRCLK and SD GPIOs
+- Exact MAX98357A BCLK, LRC and DIN GPIOs
+- SD module SPI CS, SCK, MOSI and MISO GPIOs
+- Battery voltage divider and calibrated ADC measurement
+- Power supply, charging and protection circuit
 - Pin conflicts and boot-strapping restrictions on the exact ESP32-C3 board
 
 Do not assume that microphone and amplifier I2S pins can be assigned independently without checking the firmware's shared I2S configuration and board pin availability.
