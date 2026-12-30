@@ -76,7 +76,7 @@ private:
   }
 
   void arch(int x, int y, int w, int h) {
-    u8g2.drawLine(x, y + h, x + 2, y + 3,);
+    u8g2.drawLine(x, y + h, x + 2, y + 3);
     u8g2.drawLine(x + 2, y + 3, x + w / 2, y);
     u8g2.drawLine(x + w / 2, y, x + w - 2, y + 3);
     u8g2.drawLine(x + w - 2, y + 3, x + w, y + h);
