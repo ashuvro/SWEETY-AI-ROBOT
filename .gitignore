@@ -1,0 +1,26 @@
+# Secrets and local configuration
+secrets.h
+secrets.hpp
+.env
+.env.*
+!.env.example
+credentials.json
+*private*.key
+*.pem
+
+# Arduino / PlatformIO build output
+build/
+.pio/
+.cache/
+.vscode/
+.idea/
+
+# Android build output
+.gradle/
+**/build/
+local.properties
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
