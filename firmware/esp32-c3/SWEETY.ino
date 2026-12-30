@@ -43,7 +43,7 @@ bool readMpuAccel() {
   Wire.write(0x3B); // ACCEL_XOUT_H
   if (Wire.endTransmission(false) != 0) return false;
 
-  const uint8_t received = Wire.requestFrom((uint8_t)MPU_ADDR, (uint8_t)6);
+  const uint8_t received = Wire.requestFrom((uint8_t)MPU_ADDR, (size_t)6, true);
   if (received != 6) return false;
 
   ax = (int16_t)((Wire.read() << 8) | Wire.read());
