@@ -5,9 +5,21 @@
 
 // SWEETY ESP32-C3 Super Mini
 // Latest working pin plan from the project notes:
-static constexpr uint8_t OLED_SDA_PIN = 0;
-static constexpr uint8_t OLED_SCL_PIN = 3;
+static constexpr uint8_t OLED_SDA_PIN = 0;   // OLED + MPU6050 SDA
+static constexpr uint8_t OLED_SCL_PIN = 3;   // OLED + MPU6050 SCL
+static constexpr uint8_t BATTERY_ADC_PIN = 4; // Divider output only
+static constexpr uint8_t AMP_BCLK_PIN = 7;   // MAX98357A BCLK
+static constexpr uint8_t AMP_LRC_PIN  = 5;   // MAX98357A LRC
+static constexpr uint8_t AMP_DIN_PIN  = 6;   // MAX98357A DIN
+static constexpr uint8_t AMP_SD_PIN   = 10;  // MAX98357A SD/EN
+static constexpr uint8_t MIC_SCK_PIN  = 2;   // INMP441 SCK/BCLK
+static constexpr uint8_t MIC_WS_PIN   = 1;   // INMP441 WS/LRCLK
+static constexpr uint8_t MIC_SD_PIN   = 8;   // INMP441 SD/DOUT
 static constexpr uint8_t TOUCH_PIN    = 20;  // TTP223 OUT
+static constexpr uint8_t SERVO_PIN    = 21;  // Future servo signal; not used in this test
+
+// MPU6050 shares OLED I2C: AD0=GND gives address 0x68.
+// Audio pin constants are reserved for later I2S integration; this sketch does not start audio.
 
 // Full-frame buffer for SSD1306 128x64.
 U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(
