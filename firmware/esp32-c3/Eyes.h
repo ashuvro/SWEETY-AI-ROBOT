@@ -15,12 +15,18 @@ public:
 
   uint8_t getMode() const { return currentMode; }
 
+  // Motion offsets from MPU6050, clamped to -4..+4 pixels.
+  void setMotion(int8_t x, int8_t y) {
+    motionX = constrain(x, -4, 4);
+    motionY = constrain(y, -4, 4);
+  }
+
   // wifiBars: 0..3. batteryPercent: 0..100.
   void draw(uint8_t wifiBars = 0, uint8_t batteryPercent = 100) {
     const uint32_t now = millis();
     const bool blink = isBlinking(now);
-    const int gx = (int)(2.0f * sinf(now / 1700.0f));
-    const int gy = (int)(1.0f * sinf(now / 2300.0f));
+    const int gx = motionX + (int)(1.0f * sinf(now / 1700.0f));
+    const int gy = motionY + (int)(1.0f * sinf(now / 2300.0f));
 
     u8g2.clearBuffer();
     switch (currentMode) {
@@ -50,6 +56,8 @@ public:
 private:
   U8G2 &u8g2;
   uint8_t currentMode = 1;
+  int8_t motionX = 0;
+  int8_t motionY = 0;
 
   bool isBlinking(uint32_t now) const {
     // Brief natural blink approximately every 3.8 seconds.
