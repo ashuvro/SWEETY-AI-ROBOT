@@ -22,7 +22,7 @@ public:
 
     void render(uint32_t frame = 0) {
         clear();
-        const int blink = (frame % 97 == 0) ? 1 : 0;
+        const int blink = (frame % 97 < 2) ? 1 : 0;
         int eyeH = 23, eyeW = 27, leftY = 17, rightY = 17;
         bool leftClosed = false, rightClosed = false;
         switch (expression_) {
@@ -32,7 +32,7 @@ public:
         case SURPRISED: eyeH=29; eyeW=25; leftY=14; rightY=14; break;
         case SLEEPY: eyeH=10; leftY=27; rightY=27; break;
         case LOVE: eyeH=22; break;
-        case CURIOUS: rightY=14; rightY=14; break;
+        case CURIOUS: rightY=14; break;
         case WINK_LEFT: leftClosed=true; break;
         case WINK_RIGHT: rightClosed=true; break;
         case FOCUSED: eyeH=15; leftY=23; rightY=23; break;
