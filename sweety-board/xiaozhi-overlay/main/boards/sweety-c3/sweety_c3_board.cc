@@ -16,6 +16,7 @@ class SweetyC3Board : public WifiBoard {
 private:
     i2c_master_bus_handle_t i2c_bus_ = nullptr;
     i2c_master_dev_handle_t mpu6050_ = nullptr;
+    volatile uint8_t touch_expression_ = 0;
 
     void InitializeI2c() {
         i2c_master_bus_config_t cfg = {};
@@ -55,8 +56,8 @@ private:
         cfg.intr_type = GPIO_INTR_DISABLE;
         ESP_ERROR_CHECK(gpio_config(&cfg));
 
-        // TTP223 is active-high. Touch starts listening; release stops listening.
-        // Polling avoids doing application work in a GPIO ISR.
+        // TTP223 is active-high. A debounced press advances the eye mood.
+        // It deliberately does NOT start or stop Xiaozhi listening.
         xTaskCreate([](void* arg) {
             auto* self = static_cast<SweetyC3Board*>(arg);
             bool previous = false;
@@ -68,9 +69,9 @@ private:
                     previous = touched;
                     last_change = now;
                     if (touched) {
-                        Application::GetInstance().StartListening();
-                    } else {
-                        Application::GetInstance().StopListening();
+                        self->touch_expression_ = (self->touch_expression_ + 1) % 16;
+                        ESP_LOGI(TAG, "Touch mood advanced to %u",
+                                 static_cast<unsigned>(self->touch_expression_));
                     }
                 }
                 vTaskDelay(pdMS_TO_TICKS(20));
@@ -79,6 +80,9 @@ private:
     }
 
 public:
+    // OLED integration can poll this and call SweetyOledFace::setExpression().
+    uint8_t GetTouchExpression() const { return touch_expression_; }
+
     SweetyC3Board() {
         InitializeI2c();
         InitializeTouch();
