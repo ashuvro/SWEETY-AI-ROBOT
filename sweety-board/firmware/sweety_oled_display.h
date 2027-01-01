@@ -70,9 +70,9 @@ public:
         return false;
     }
 
-    void SetWifiConnected(bool connected) {
+    void SetWifiRssi(bool connected, int rssi_dbm) {
         std::lock_guard<std::mutex> guard(mutex_);
-        face_.setWifiConnected(connected);
+        face_.setWifiRssi(connected, rssi_dbm);
     }
     void SetBatteryPercent(uint8_t percent) {
         std::lock_guard<std::mutex> guard(mutex_);
