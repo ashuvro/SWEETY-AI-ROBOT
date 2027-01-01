@@ -26,7 +26,7 @@ This first board implementation uses the upstream `NoAudioCodecDuplex` backend. 
 
 ## Important incomplete items
 
-- The current C++ board class initializes the I2C bus, wakes the MPU6050 if detected, and handles TTP223 press-to-talk.
+- The current C++ board class initializes the I2C bus, wakes the MPU6050 if detected, and debounces TTP223 press events to advance a 0–15 eye-expression index. TTP223 does not control listening. The eye index is exposed by `GetTouchExpression()` for the pending OLED integration.
 - The OLED is deliberately returned as `NoDisplay` for this first compile-safe baseline. The eyes-only SSD1306 renderer is not yet integrated.
 - MPU6050 motion/tilt-driven eye expressions are not yet implemented.
 - This overlay has not been compiled with ESP-IDF or tested on physical hardware. Do not flash it yet.
