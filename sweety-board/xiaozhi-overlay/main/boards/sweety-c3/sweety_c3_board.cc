@@ -3,7 +3,7 @@
 #include "codecs/no_audio_codec.h"
 #include "application.h"
 #include "config.h"
-#include "../../../../firmware/sweety_oled_display.h"
+#include "sweety_oled_display.h"
 
 #include <driver/gpio.h>
 #include <driver/i2c_master.h>
