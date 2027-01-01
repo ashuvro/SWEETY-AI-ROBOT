@@ -11,7 +11,7 @@
 - [x] Add standalone MPU6050 six-axis reader (accelerometer X/Y/Z and gyroscope X/Y/Z).
 - [ ] Register SWEETY board in upstream Kconfig and CMake.
 - [ ] Connect MPU6050 motion/tilt data to eye-expression selection.
-- [ ] Connect live Wi-Fi and battery state to OLED status indicators.
+- [x] Connect live Wi-Fi RSSI to the three-bar OLED indicator (1-second polling; RSSI-based 0–3 filled bars).\n- [ ] Connect live battery state to the OLED status indicator.
 - [ ] Confirm audio full-duplex implementation against the current upstream ESP-IDF API.
 - [ ] Compile with the upstream supported ESP-IDF toolchain.
 - [ ] Hardware-test audio, touch, OLED, sensor and Agent Console registration.
