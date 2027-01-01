@@ -4,6 +4,7 @@
 #include "application.h"
 #include "config.h"
 #include "sweety_oled_display.h"
+#include <wifi_manager.h>
 
 #include <driver/gpio.h>
 #include <driver/i2c_master.h>
@@ -49,6 +50,21 @@ private:
         }
     }
 
+    void InitializeWifiSignalMonitor() {
+        xTaskCreate([](void* arg) {
+            auto* self = static_cast<SweetyC3Board*>(arg);
+            auto& wifi = WifiManager::GetInstance();
+            while (true) {
+                if (self->oled_display_) {
+                    const bool connected = wifi.IsConnected();
+                    const int rssi = connected ? wifi.GetRssi() : -127;
+                    self->oled_display_->SetWifiRssi(connected, rssi);
+                }
+                vTaskDelay(pdMS_TO_TICKS(1000));
+            }
+        }, "sweety_wifi_rssi", 3072, this, 2, nullptr);
+    }
+
     void InitializeTouch() {
         gpio_config_t cfg = {};
         cfg.pin_bit_mask = 1ULL << SWEETY_TOUCH_GPIO;
@@ -89,6 +105,7 @@ public:
     SweetyC3Board() {
         InitializeI2c();
         InitializeTouch();
+        InitializeWifiSignalMonitor();
     }
 
     AudioCodec* GetAudioCodec() override {
