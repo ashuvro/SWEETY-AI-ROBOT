@@ -7,14 +7,9 @@ needed.
 
 ## Required upstream registration
 
-1. Add a `BOARD_TYPE_SWEETY_C3` Kconfig choice entry in
-   `main/Kconfig.projbuild`, dependent on `IDF_TARGET_ESP32C3`.
-2. Add the matching `CONFIG_BOARD_TYPE_SWEETY_C3` branch to
-   `main/CMakeLists.txt`, selecting `sweety-c3`.
-3. Add the board source to the board-specific source list, and add
-   `main/boards/sweety-c3` as an include directory.
-4. Select target `esp32c3` and build using the upstream supported ESP-IDF
-   version.
+1. From the upstream repository root, run `git apply --check <path-to-this-repo>/sweety-board/xiaozhi-overlay/upstream-registration.patch`.
+2. If the check succeeds, apply the same patch with `git apply <path-to-this-repo>/sweety-board/xiaozhi-overlay/upstream-registration.patch`.
+3. Select target `esp32c3` and build using the upstream supported ESP-IDF version. The upstream CMake already globs `.cc` files from the selected board directory.
 
 ## GPIO map
 
