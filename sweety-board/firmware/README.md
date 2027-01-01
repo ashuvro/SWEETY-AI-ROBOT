@@ -1,22 +1,19 @@
-# SWEETY firmware modules (integration stage)
+# SWEETY firmware modules
 
-This repository is the SWEETY-specific port workspace for the upstream
-[78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) project.
+This directory keeps the standalone source copies of the OLED face renderer
+and MPU6050 six-axis reader. The board overlay also contains the OLED headers
+inside `xiaozhi-overlay/main/boards/sweety-c3/` so it can be copied into
+the upstream Xiaozhi tree as one complete board directory.
 
-## New modules
+- `sweety_oled_face.h`: 128x64 SSD1306 framebuffer renderer with 16
+  expressions, central eyes and small nose, no text/mouth/eyebrows, continuous
+  battery fill at bottom-left, and exactly three Wi-Fi bars at bottom-right.
+- `sweety_oled_display.h`: SSD1306 I2C transport and Xiaozhi Display
+  adapter; the board now instantiates this adapter and routes TTP223 mood
+  changes to it.
+- `sweety_mpu6050.h`: MPU6050 initialization and six-axis accelerometer/
+  gyroscope burst reader. Motion-to-expression integration remains pending.
 
-- `sweety-board/firmware/sweety_oled_face.h`: 128x64 SSD1306 framebuffer renderer with 16 expression modes, central eyes and small nose, no text/mouth/eyebrows, continuous battery fill at bottom-left, and exactly three Wi-Fi bars at bottom-right.
-- `sweety-board/firmware/sweety_mpu6050.h`: MPU6050 initialization and six-axis accelerometer/gyroscope burst reader.
-
-These modules are hardware-facing building blocks, not yet wired into Xiaozhi's
-`Display` abstraction or the application event loop. The existing board class
-still returns `NoDisplay`; therefore the OLED face is not active in a firmware
-build yet. Motion data is read by the helper but not yet mapped to expressions.
-
-## Important build status
-
-The custom board is not yet registered in upstream `main/Kconfig.projbuild`
-and `main/CMakeLists.txt`. A complete flashable firmware requires that
-registration, API-compatible board integration, ESP-IDF compilation, and
-physical verification of the selected GPIO map and shared I2S full-duplex path.
-Do not flash the current overlay as a finished firmware.
+The port is not yet a flash-ready firmware: upstream Kconfig/CMake registration,
+ESP-IDF compilation, and physical verification of the GPIO map and shared I2S
+full-duplex path are still required.
