@@ -1,8 +1,7 @@
 diff --git a/main/Kconfig.projbuild b/main/Kconfig.projbuild
-index 0000000..0000000 100644
 --- a/main/Kconfig.projbuild
 +++ b/main/Kconfig.projbuild
-@@
+@@ -674,6 +674,9 @@
      config BOARD_TYPE_XMINI_C3_V3
          bool "Xmini C3 V3"
          depends on IDF_TARGET_ESP32C3
@@ -13,10 +12,9 @@ index 0000000..0000000 100644
          bool "XOrigin AiPi-Lite"
          depends on IDF_TARGET_ESP32S3
 diff --git a/main/CMakeLists.txt b/main/CMakeLists.txt
-index 0000000..0000000 100644
 --- a/main/CMakeLists.txt
 +++ b/main/CMakeLists.txt
-@@
+@@ -325,6 +325,8 @@
  elseif(CONFIG_BOARD_TYPE_XMINI_C3_V3)
      set(BOARD_DIR "xmini/c3-v3")
      set(BUILTIN_TEXT_FONT font_noto_sans_basic_14_1)
@@ -26,4 +24,3 @@ index 0000000..0000000 100644
  elseif(CONFIG_BOARD_TYPE_XMINI_C3_4G)
      set(BOARD_DIR "xmini/c3-4g")
      set(BUILTIN_TEXT_FONT font_noto_sans_basic_14_1)
-     set(BUILTIN_ICON_FONT font_material_symbols_14_1)
