@@ -7,6 +7,7 @@
 #include <freertos/task.h>
 #include <esp_log.h>
 #include <cstring>
+#include <mutex>
 
 class SweetyOledDisplay final : public Display {
 public:
@@ -36,14 +37,18 @@ public:
             auto* self = static_cast<SweetyOledDisplay*>(arg);
             uint32_t frame = 0;
             while (true) {
-                self->face_.render(frame++);
-                self->Flush();
+                {
+                    std::lock_guard<std::mutex> guard(self->mutex_);
+                    self->face_.render(frame++);
+                    self->Flush();
+                }
                 vTaskDelay(pdMS_TO_TICKS(80));
             }
         }, "sweety_oled", 3072, this, 2, nullptr);
     }
 
     void SetExpression(uint8_t expression) {
+        std::lock_guard<std::mutex> guard(mutex_);
         face_.setExpression(expression);
     }
 
@@ -65,12 +70,19 @@ public:
         return false;
     }
 
-    void SetWifiConnected(bool connected) { face_.setWifiConnected(connected); }
-    void SetBatteryPercent(uint8_t percent) { face_.setBatteryPercent(percent); }
+    void SetWifiConnected(bool connected) {
+        std::lock_guard<std::mutex> guard(mutex_);
+        face_.setWifiConnected(connected);
+    }
+    void SetBatteryPercent(uint8_t percent) {
+        std::lock_guard<std::mutex> guard(mutex_);
+        face_.setBatteryPercent(percent);
+    }
 
 private:
     i2c_master_dev_handle_t device_ = nullptr;
     SweetyOledFace face_;
+    std::mutex mutex_;
     bool ready_ = false;
 
     bool Lock(int timeout_ms = 0) override {
