@@ -1,20 +1,23 @@
-# SWEETY porting checklist
+# SWEETY hardware allocation and port status
 
-- [x] Clear legacy project files while preserving repository identity/history.
-- [x] Record official Xiaozhi upstream reference.
-- [x] Select revised GPIO map avoiding ESP32-C3 strapping pins 2, 8 and 9.
-- [ ] Add unique ESP32-C3 Custom Board implementation under upstream main/boards.
-- [ ] Implement INMP441 + MAX98357A full-duplex/shared-clock I2S audio adapter.
-- [ ] Integrate SSD1306 OLED and 16 SWEETY eye expressions (eyes only).
-- [ ] Add TTP223 touch expression switching.
-- [ ] Add MPU6050 tilt/motion events.
-- [ ] Build with supported ESP-IDF and run physical tests.
-- [ ] Verify xiaozhi.me device binding and Agent Console behavior.
+## Final proposed pin allocation
+- I2S BCLK: GPIO0 (INMP441 SCK + MAX98357A BCLK)
+- I2S WS/LRCLK: GPIO1 (INMP441 WS + MAX98357A LRC)
+- Speaker DIN: GPIO3
+- Microphone SD: GPIO4
+- I2C SDA: GPIO5 (OLED + MPU6050)
+- I2C SCL: GPIO6 (OLED + MPU6050)
+- TTP223 OUT: GPIO7
+- MPU6050 INT: GPIO10 (optional)
 
-## GPIO
-BCLK GPIO0; WS GPIO1; MAX98357A DIN GPIO3; INMP441 SD GPIO4;
-OLED+MPU SDA GPIO5; OLED+MPU SCL GPIO6; TTP223 OUT GPIO7;
-MPU6050 INT GPIO10 (optional).
+GPIO2/8/9 are intentionally unused (strapping pins). GPIO18/19 remain unused for USB.
 
-GPIO2/8/9 intentionally unused. GPIO18/19 reserved for native USB;
-GPIO20/21 reserved for UART/programming. Confirm the exact board variant exposes these pins.
+## Checklist
+- [x] Select GPIO allocation for ESP32-C3 Super Mini V1.5.01.
+- [x] Document power and pin constraints.
+- [ ] Implement Xiaozhi custom-board support.
+- [ ] Implement and verify shared-clock I2S microphone/speaker operation.
+- [ ] Integrate SSD1306 16-expression eye UI.
+- [ ] Integrate TTP223 touch and MPU6050 events.
+- [ ] Build and physically test before flashing.
+- [ ] Verify xiaozhi.me device binding and Agent Console.
