@@ -17,7 +17,13 @@ public:
     SweetyOledFace() { clear(); }
     void setExpression(uint8_t e) { expression_ = e % 16; }
     void setBatteryPercent(uint8_t p) { battery_ = p > 100 ? 100 : p; }
-    void setWifiConnected(bool connected) { wifi_ = connected; }
+    void setWifiRssi(bool connected, int rssi_dbm) {
+        if (!connected) { wifi_bars_ = 0; return; }
+        // Convert current station RSSI into 0..3 live signal bars.
+        wifi_bars_ = (rssi_dbm >= -60) ? 3 :
+                     (rssi_dbm >= -70) ? 2 :
+                     (rssi_dbm >= -80) ? 1 : 0;
+    }
     const uint8_t* buffer() const { return fb_; }
 
     void render(uint32_t frame = 0) {
@@ -55,7 +61,7 @@ public:
 private:
     uint8_t fb_[BUFFER_SIZE]{};
     uint8_t expression_=NEUTRAL, battery_=100;
-    bool wifi_=false;
+    uint8_t wifi_bars_=0;
 
     void clear() { memset(fb_, 0, sizeof(fb_)); }
     void pixel(int x,int y,bool on=true) {
@@ -91,15 +97,22 @@ private:
         if(width) fillRect(5,55,width,6);
     }
     void drawWifi() {
-        // Bottom-right: exactly three ascending bars.
+        // Bottom-right: always exactly three ascending bars; fill reflects live RSSI.
         const int x=105, base=62;
-        if(wifi_) {
-            fillRect(x,58,5,5);
-            fillRect(x+7,55,5,8);
-            fillRect(x+14,51,5,12);
-        } else {
-            // Offline state still uses exactly three bars, dimmed to one-pixel outlines.
-            for(int i=0;i<3;i++) for(int yy=0;yy<5+i*3;yy++) pixel(x+i*7,base-yy);
+        const int heights[3] = {5, 8, 12};
+        for (int i=0; i<3; ++i) {
+            const int left = x + i*7;
+            for (int yy=0; yy<heights[i]; ++yy) {
+                for (int xx=0; xx<5; ++xx) {
+                    const bool lit = (i < wifi_bars_) && (yy < heights[i]);
+                    if (lit) pixel(left+xx, base-yy);
+                    else {
+                        // Outline the inactive bar without changing the three-bar icon shape.
+                        if (xx==0 || xx==4 || yy==0 || yy==heights[i]-1)
+                            pixel(left+xx, base-yy);
+                    }
+                }
+            }
         }
     }
 };
