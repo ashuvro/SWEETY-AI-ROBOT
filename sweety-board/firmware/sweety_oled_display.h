@@ -96,12 +96,14 @@ private:
         uint8_t packet[129];
         packet[0] = 0x40;
         std::memcpy(packet + 1, face_.buffer(), SweetyOledFace::BUFFER_SIZE);
-        // Set page/column addressing before each complete framebuffer transfer.
-        const uint8_t address[] = {0x00, 0x21, 0x00, 0x7F, 0x22, 0x00, 0x07};
-        if (i2c_master_transmit(device_, address, sizeof(address), 100) != ESP_OK) return;
-        for (int offset = 0; offset < SweetyOledFace::BUFFER_SIZE; offset += 128) {
+        // The framebuffer is page-major, so explicitly select each SSD1306 page.
+        for (int page = 0; page < 8; ++page) {
+            const uint8_t address[] = {
+                0x00, static_cast<uint8_t>(0xB0 | page), 0x00, 0x10
+            };
+            if (i2c_master_transmit(device_, address, sizeof(address), 100) != ESP_OK) return;
             packet[0] = 0x40;
-            std::memcpy(packet + 1, face_.buffer() + offset, 128);
+            std::memcpy(packet + 1, face_.buffer() + page * 128, 128);
             if (i2c_master_transmit(device_, packet, sizeof(packet), 100) != ESP_OK) return;
         }
     }
