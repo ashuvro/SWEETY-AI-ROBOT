@@ -1,23 +1,14 @@
-# SWEETY hardware allocation and port status
+# SWEETY port status
 
-## Final proposed pin allocation
-- I2S BCLK: GPIO0 (INMP441 SCK + MAX98357A BCLK)
-- I2S WS/LRCLK: GPIO1 (INMP441 WS + MAX98357A LRC)
-- Speaker DIN: GPIO3
-- Microphone SD: GPIO4
-- I2C SDA: GPIO5 (OLED + MPU6050)
-- I2C SCL: GPIO6 (OLED + MPU6050)
-- TTP223 OUT: GPIO7
-- MPU6050 INT: GPIO10 (optional)
+- [x] Select ESP32-C3 Super Mini V1.5.01 GPIO allocation.
+- [x] Add first Xiaozhi custom-board overlay source.
+- [x] Use upstream NoAudioCodecDuplex for shared-clock INMP441/MAX98357A I2S.
+- [x] Add I2C initialization and best-effort MPU6050 wake-up.
+- [x] Add TTP223 press-to-talk polling.
+- [ ] Register SWEETY board in upstream Kconfig and CMake.
+- [ ] Integrate SSD1306 eyes-only renderer (16 expressions).
+- [ ] Add MPU6050 motion/tilt expression handling.
+- [ ] Compile with supported ESP-IDF toolchain.
+- [ ] Hardware-test audio, touch, OLED, sensor and Agent Console registration.
 
-GPIO2/8/9 are intentionally unused (strapping pins). GPIO18/19 remain unused for USB.
-
-## Checklist
-- [x] Select GPIO allocation for ESP32-C3 Super Mini V1.5.01.
-- [x] Document power and pin constraints.
-- [ ] Implement Xiaozhi custom-board support.
-- [ ] Implement and verify shared-clock I2S microphone/speaker operation.
-- [ ] Integrate SSD1306 16-expression eye UI.
-- [ ] Integrate TTP223 touch and MPU6050 events.
-- [ ] Build and physically test before flashing.
-- [ ] Verify xiaozhi.me device binding and Agent Console.
+Do not flash until all compile and hardware checks pass.
