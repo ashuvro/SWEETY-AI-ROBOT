@@ -24,13 +24,11 @@ SWEETY is being ported to the official [78/xiaozhi-esp32](https://github.com/78/
 Use common GND and 3.3V logic. GPIO8 is an ESP32-C3 strapping pin; test boot behavior with the microphone connected.
 
 ## Upstream source
-The upstream firmware is configured as a Git submodule in `.gitmodules`. Initialize it after cloning:
+Official source repository: https://github.com/78/xiaozhi-esp32
 
-```sh
-git submodule update --init --recursive
-```
+The SWEETY-specific port files are being prepared separately from upstream. Do not flash generic Xmini-C3 firmware: it uses different pins and an ES8311 codec, not SWEETY's INMP441 + MAX98357A wiring.
 
 ## Porting status
-The old project files have been cleared. The pin map and upstream reference are committed. The custom SWEETY board driver, I2S audio integration, OLED eye renderer, touch/IMU events, and a verified ESP-IDF build are not yet complete. Do not flash generic Xmini-C3 firmware: it uses different pins and an ES8311 codec, not SWEETY's INMP441 + MAX98357A wiring.
+Legacy project files have been cleared. The approved pin map and upstream reference are committed. The custom SWEETY board driver, I2S audio integration, OLED eye renderer, touch/IMU events, and a verified ESP-IDF build are not yet complete.
 
 Follow upstream's current ESP-IDF requirement (6.0.1+, recommended release/v6.1). Hardware validation is required before claiming the port is complete.

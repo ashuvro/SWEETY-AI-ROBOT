@@ -2,6 +2,7 @@
 
 - [x] Clear legacy repository files while preserving repository identity/history.
 - [x] Record official upstream source and approved GPIO map.
+- [ ] Import/pin the upstream source revision.
 - [ ] Add unique ESP32-C3 Custom Board implementation under upstream main/boards.
 - [ ] Implement INMP441 + MAX98357A I2S audio adapter.
 - [ ] Integrate SSD1306 OLED and 16 SWEETY eye expressions (eyes only).
