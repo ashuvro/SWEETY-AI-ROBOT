@@ -3,6 +3,7 @@
 #include "codecs/no_audio_codec.h"
 #include "application.h"
 #include "config.h"
+#include "../../../../firmware/sweety_oled_display.h"
 
 #include <driver/gpio.h>
 #include <driver/i2c_master.h>
@@ -17,6 +18,7 @@ private:
     i2c_master_bus_handle_t i2c_bus_ = nullptr;
     i2c_master_dev_handle_t mpu6050_ = nullptr;
     volatile uint8_t touch_expression_ = 0;
+    SweetyOledDisplay* oled_display_ = nullptr;
 
     void InitializeI2c() {
         i2c_master_bus_config_t cfg = {};
@@ -70,6 +72,9 @@ private:
                     last_change = now;
                     if (touched) {
                         self->touch_expression_ = (self->touch_expression_ + 1) % 16;
+                        if (self->oled_display_) {
+                            self->oled_display_->SetExpression(self->touch_expression_);
+                        }
                         ESP_LOGI(TAG, "Touch mood advanced to %u",
                                  static_cast<unsigned>(self->touch_expression_));
                     }
@@ -80,8 +85,6 @@ private:
     }
 
 public:
-    // OLED integration can poll this and call SweetyOledFace::setExpression().
-    uint8_t GetTouchExpression() const { return touch_expression_; }
 
     SweetyC3Board() {
         InitializeI2c();
@@ -98,9 +101,15 @@ public:
     }
 
     Display* GetDisplay() override {
-        // Placeholder until the custom eyes-only SSD1306 renderer is integrated.
-        static NoDisplay display;
-        return &display;
+        if (!i2c_bus_) {
+            static NoDisplay fallback;
+            return &fallback;
+        }
+        if (!oled_display_) {
+            oled_display_ = new SweetyOledDisplay(i2c_bus_);
+            oled_display_->SetExpression(touch_expression_);
+        }
+        return oled_display_;
     }
 };
 
